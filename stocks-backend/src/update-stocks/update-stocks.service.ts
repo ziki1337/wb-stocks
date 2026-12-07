@@ -58,6 +58,10 @@ export class UpdateStocksService implements OnModuleInit {
 
   @Cron(CronExpression.EVERY_MINUTE)
   async updateStocksFromCsv() {
+    const isEnabled = this.config.get<string>('AUTO_UPDATE_STOCKS') === 'true';
+    if(!isEnabled){
+      return;
+    }
     if (this.isRunning) {
       this.logger.warn('Stocks update skipped: a run is already in progress');
       return;

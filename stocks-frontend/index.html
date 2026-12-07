@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f6f8" />
+    <title>Синхронизация остатков — WB</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="На главную">
+          <span class="brand-mark">S</span>
+          <span>Склад<span class="brand-muted"> / Wildberries</span></span>
+        </a>
+        <div class="topbar-note">
+          <span class="pulse" aria-hidden="true"></span>
+          Проверка каждую минуту
+        </div>
+      </header>
+
+      <section class="intro">
+        <div>
+          <p class="eyebrow">МОНИТОРИНГ СИНХРОНИЗАЦИИ</p>
+          <h1>Остатки на Wildberries</h1>
+          <p class="intro-copy">
+            Сервис сверяет складской файл и обновляет остатки в кабинете WB.
+          </p>
+        </div>
+        <div class="intro-actions">
+          <button id="errors-button" class="secondary-button" type="button">
+            Ошибки обновлений
+          </button>
+          <button id="run-button" class="run-button" type="button">
+            <span class="button-icon" aria-hidden="true">↻</span>
+            <span id="run-label">Запустить проверку</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="status-panel" aria-live="polite">
+        <div id="status-icon" class="status-icon idle" aria-hidden="true">—</div>
+        <div class="status-copy">
+          <div class="status-heading">
+            <h2 id="status-title">Загрузка статуса</h2>
+            <span id="status-badge" class="badge idle">Подключение</span>
+          </div>
+          <p id="status-description">Получаем данные сервиса…</p>
+        </div>
+        <div class="last-run">
+          <span>ПОСЛЕДНИЙ ПРОХОД</span>
+          <strong id="last-run">—</strong>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Результаты последнего прохода">
+        <article class="metric-card">
+          <span class="metric-icon green" aria-hidden="true">✓</span>
+          <div>
+            <p>Обновлено</p>
+            <strong id="updated-count">—</strong>
+            <span>товаров</span>
+          </div>
+        </article>
+        <article class="metric-card">
+          <span class="metric-icon red" aria-hidden="true">!</span>
+          <div>
+            <p>Не прошло</p>
+            <strong id="failed-count">—</strong>
+            <span>позиций</span>
+          </div>
+        </article>
+        <article class="metric-card metric-file">
+          <span class="metric-icon blue" aria-hidden="true">⟳</span>
+          <div>
+            <p>Источник данных</p>
+            <strong>stocks.csv</strong>
+            <span>обновление раз в минуту</span>
+          </div>
+        </article>
+      </section>
+
+      <section id="error-panel" class="error-panel" hidden>
+        <span class="error-symbol" aria-hidden="true">!</span>
+        <div>
+          <h2>Ошибка прохода</h2>
+          <p id="run-error"></p>
+        </div>
+      </section>
+
+      <section class="failures-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ДЕТАЛИ</p>
+            <h2>Проблемные позиции</h2>
+          </div>
+          <span id="failure-total" class="failure-total">0 позиций</span>
+        </div>
+
+        <div id="empty-failures" class="empty-state">
+          <span class="empty-check" aria-hidden="true">✓</span>
+          <strong>Пока всё в порядке</strong>
+          <p>Ошибки обновления появятся здесь после прохода.</p>
+        </div>
+
+        <div id="failure-table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Баркод</th>
+                <th>WB ID</th>
+                <th>Остаток</th>
+                <th>Причина</th>
+              </tr>
+            </thead>
+            <tbody id="failure-rows"></tbody>
+          </table>
+        </div>
+        <p id="failure-overflow" class="overflow-note" hidden></p>
+      </section>
+
+      <section id="update-errors-section" class="failures-section update-errors-section" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ЖУРНАЛ ЗАПРОСОВ WB</p>
+            <h2>Ошибки обновлений остатков</h2>
+          </div>
+          <span id="update-errors-total" class="failure-total">0 ошибок</span>
+        </div>
+
+        <div id="empty-update-errors" class="empty-state">
+          <span class="empty-check" aria-hidden="true">✓</span>
+          <strong>Ошибок нет</strong>
+          <p>Сохранённые сбои WB появятся здесь.</p>
+        </div>
+
+        <div id="update-errors-table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Время</th>
+                <th>Код</th>
+                <th>Текст ошибки</th>
+                <th>Баркоды запроса</th>
+              </tr>
+            </thead>
+            <tbody id="update-error-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer>
+        <span id="refresh-note">Обновление статуса каждые 5 секунд</span>
+        <span id="connection-state">Подключение к сервису…</span>
+      </footer>
+    </main>
+  </body>
+</html>

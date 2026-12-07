@@ -1,0 +1,15 @@
+node_modules/
+dist/
+build/
+.git
+.gitignore
+.dockerignore
+README.md
+*.md
+coverage/
+*.tsbuildinfo
+.env
+.env.local
+.DS_Store
+.idea/
+.vscode/
